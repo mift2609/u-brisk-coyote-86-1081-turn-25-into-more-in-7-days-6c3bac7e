@@ -14,12 +14,17 @@ ENTRY = (
 
 
 def main() -> None:
+    line = ENTRY.rstrip()
+    if not line:
+        raise SystemExit("entry line must not be blank")
+    if not 1 <= len(line) <= 200:
+        raise SystemExit(f"entry line must be 1-200 chars, got {len(line)}")
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
-    print(f"Wrote {len(ENTRY)} chars to {path}")
+        handle.write(line + "\n")
+    print(f"Wrote {len(line)} chars to {path}")
 
 
 if __name__ == "__main__":
